@@ -1,0 +1,42 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "conjur",
+      "camelcase": "Conjur",
+      "title": "Conjur",
+      "scope": "source.conjur",
+      "file-types": [
+        "conjur"
+      ],
+      "injection-regex": "^conjur$",
+      "class-name": "TreeSitterConjur"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Conjur MAML highlighting",
+    "authors": [
+      {
+        "name": "Robin Gruyters",
+        "email": "2082795+rgruyters@users.noreply.github.com",
+        "url": "https://github.com/cmdrrobin"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/cmdrrobin/tree-sitter-conjur",
+      "funding": ""
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "java": false,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": false
+  }
+}

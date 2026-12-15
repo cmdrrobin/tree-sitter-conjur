@@ -1,0 +1,607 @@
+==================
+Example policy
+==================
+---
+- !policy
+  id: myapp
+  body:
+    - !policy
+      id: alfa
+      body:
+        # Secret Declarations
+        - &secrets
+          - !variable hydrogen
+          - !variable lithium
+          - !variable sodium
+          - !variable potassium
+          - !variable rubidium
+          - !variable caesium
+          - !variable
+            id: francium
+            annotations:
+              description: Test Variable
+
+        # User & Manager Groups
+        - !group secrets-users
+        - !group secrets-managers
+
+        - !permit
+          role: !group secrets-users
+          privileges: [ read, execute ]
+          resources: *secrets
+
+        - !permit
+          role: !group secrets-managers
+          privileges: [ read, execute, update ]
+          resources: *secrets
+
+        - !grant
+          role: !group secrets-users
+          members:
+            - !user user-foo
+            - !user user-bar
+
+        - !grant
+          role: !group secrets-managers
+          member: !user user-baz
+
+        - !host foo
+        - !host
+          id: bar
+          annotations:
+            kubernetes: true
+
+        - !grant
+          role: secrets-users
+          members:
+            - !host foo
+            - !host bar
+
+---
+
+(source_file
+  (block_sequence
+    (sequence_item
+      (policy
+        (tag)
+        (block_mapping
+          (pair
+            (key)
+            (plain_scalar))
+          (pair
+            (key)
+            (block_sequence
+              (sequence_item
+                (policy
+                  (tag)
+                  (block_mapping
+                    (pair
+                      (key)
+                      (plain_scalar))
+                    (pair
+                      (key)
+                      (comment)
+                      (block_sequence
+                        (sequence_item
+                          (anchor)
+                          (block_sequence
+                            (sequence_item
+                              (variable
+                                (tag)
+                                (plain_scalar)))
+                            (sequence_item
+                              (variable
+                                (tag)
+                                (plain_scalar)))
+                            (sequence_item
+                              (variable
+                                (tag)
+                                (plain_scalar)))
+                            (sequence_item
+                              (variable
+                                (tag)
+                                (plain_scalar)))
+                            (sequence_item
+                              (variable
+                                (tag)
+                                (plain_scalar)))
+                            (sequence_item
+                              (variable
+                                (tag)
+                                (plain_scalar)))
+                            (sequence_item
+                              (variable
+                                (tag)
+                                (block_mapping
+                                  (pair
+                                    (key)
+                                    (plain_scalar))
+                                  (pair
+                                    (key)
+                                    (block_mapping
+                                      (pair
+                                        (key)
+                                        (plain_scalar)))))))))
+                        (comment)
+                        (sequence_item
+                          (group
+                            (tag)
+                            (plain_scalar)))
+                        (sequence_item
+                          (group
+                            (tag)
+                            (plain_scalar)))
+                        (sequence_item
+                          (permit
+                            (tag)
+                            (block_mapping
+                              (pair
+                                (key)
+                                (group
+                                  (tag)
+                                  (plain_scalar)))
+                              (pair
+                                (key)
+                                (flow_sequence
+                                  (plain_scalar)
+                                  (plain_scalar)))
+                              (pair
+                                (key)
+                                (alias)))))
+                        (sequence_item
+                          (permit
+                            (tag)
+                            (block_mapping
+                              (pair
+                                (key)
+                                (group
+                                  (tag)
+                                  (plain_scalar)))
+                              (pair
+                                (key)
+                                (flow_sequence
+                                  (plain_scalar)
+                                  (plain_scalar)
+                                  (plain_scalar)))
+                              (pair
+                                (key)
+                                (alias)))))
+                        (sequence_item
+                          (grant
+                            (tag)
+                            (block_mapping
+                              (pair
+                                (key)
+                                (group
+                                  (tag)
+                                  (plain_scalar)))
+                              (pair
+                                (key)
+                                (block_sequence
+                                  (sequence_item
+                                    (user
+                                      (tag)
+                                      (plain_scalar)))
+                                  (sequence_item
+                                    (user
+                                      (tag)
+                                      (plain_scalar))))))))
+                        (sequence_item
+                          (grant
+                            (tag)
+                            (block_mapping
+                              (pair
+                                (key)
+                                (group
+                                  (tag)
+                                  (plain_scalar)))
+                              (pair
+                                (key)
+                                (user
+                                  (tag)
+                                  (plain_scalar))))))
+                        (sequence_item
+                          (host
+                            (tag)
+                            (plain_scalar)))
+                        (sequence_item
+                          (host
+                            (tag)
+                            (block_mapping
+                              (pair
+                                (key)
+                                (plain_scalar))
+                              (pair
+                                (key)
+                                (block_mapping
+                                  (pair
+                                    (key)
+                                    (plain_scalar)))))))
+                        (sequence_item
+                          (grant
+                            (tag)
+                            (block_mapping
+                              (pair
+                                (key)
+                                (plain_scalar))
+                              (pair
+                                (key)
+                                (block_sequence
+                                  (sequence_item
+                                    (host
+                                      (tag)
+                                      (plain_scalar)))
+                                  (sequence_item
+                                    (host
+                                      (tag)
+                                      (plain_scalar))))))))))))))))))))
+
+==================
+All statement types
+==================
+# leading comment
+- !policy
+  id: db
+  owner: !group /admins
+  annotations:
+    description: |
+      Database secrets.
+      Second line.
+
+    team: "platform"
+  body:
+  - !variable 'password'
+  - !layer
+  - !host-factory
+    id: hf
+    layers: [ !layer ]
+  - !webservice
+  - !permit
+    role: !layer
+    privileges:
+    - read
+    - execute
+    resource: !webservice
+  - !deny
+    role: !user alice
+    privilege: update
+    resources: [ !variable a, !variable b ]
+  - !revoke
+    role: !group g
+    member: !user u
+  - !delete
+    record: !user bob
+  - !update
+    record: !user alice
+    annotations: { team: core, "x": 1 }
+  - id: compact
+    other: value # trailing
+  - - nested
+    - seq
+  -
+    id: bare
+- !user
+  id: alice
+  public_keys:
+    - ssh-rsa AAAA alice@example
+  restricted_to: [ 10.0.0.0/8, "192.168.0.0/16" ]
+
+---
+
+(source_file
+  (comment)
+  (block_sequence
+    (sequence_item
+      (policy
+        (tag)
+        (block_mapping
+          (pair
+            (key)
+            (plain_scalar))
+          (pair
+            (key)
+            (group
+              (tag)
+              (plain_scalar)))
+          (pair
+            (key)
+            (block_mapping
+              (pair
+                (key)
+                (block_scalar))
+              (pair
+                (key)
+                (double_quote_scalar))))
+          (pair
+            (key)
+            (block_sequence
+              (sequence_item
+                (variable
+                  (tag)
+                  (single_quote_scalar)))
+              (sequence_item
+                (layer
+                  (tag)))
+              (sequence_item
+                (host_factory
+                  (tag)
+                  (block_mapping
+                    (pair
+                      (key)
+                      (plain_scalar))
+                    (pair
+                      (key)
+                      (flow_sequence
+                        (layer
+                          (tag)))))))
+              (sequence_item
+                (webservice
+                  (tag)))
+              (sequence_item
+                (permit
+                  (tag)
+                  (block_mapping
+                    (pair
+                      (key)
+                      (layer
+                        (tag)))
+                    (pair
+                      (key)
+                      (block_sequence
+                        (sequence_item
+                          (plain_scalar))
+                        (sequence_item
+                          (plain_scalar))))
+                    (pair
+                      (key)
+                      (webservice
+                        (tag))))))
+              (sequence_item
+                (deny
+                  (tag)
+                  (block_mapping
+                    (pair
+                      (key)
+                      (user
+                        (tag)
+                        (plain_scalar)))
+                    (pair
+                      (key)
+                      (plain_scalar))
+                    (pair
+                      (key)
+                      (flow_sequence
+                        (variable
+                          (tag)
+                          (plain_scalar))
+                        (variable
+                          (tag)
+                          (plain_scalar)))))))
+              (sequence_item
+                (revoke
+                  (tag)
+                  (block_mapping
+                    (pair
+                      (key)
+                      (group
+                        (tag)
+                        (plain_scalar)))
+                    (pair
+                      (key)
+                      (user
+                        (tag)
+                        (plain_scalar))))))
+              (sequence_item
+                (delete
+                  (tag)
+                  (block_mapping
+                    (pair
+                      (key)
+                      (user
+                        (tag)
+                        (plain_scalar))))))
+              (sequence_item
+                (update
+                  (tag)
+                  (block_mapping
+                    (pair
+                      (key)
+                      (user
+                        (tag)
+                        (plain_scalar)))
+                    (pair
+                      (key)
+                      (flow_mapping
+                        (flow_pair
+                          (key)
+                          (plain_scalar))
+                        (flow_pair
+                          (double_quote_scalar)
+                          (plain_scalar)))))))
+              (sequence_item
+                (block_mapping
+                  (pair
+                    (key)
+                    (plain_scalar))
+                  (pair
+                    (key)
+                    (plain_scalar))))
+              (comment)
+              (sequence_item
+                (block_sequence
+                  (sequence_item
+                    (plain_scalar))
+                  (sequence_item
+                    (plain_scalar))))
+              (sequence_item
+                (block_mapping
+                  (pair
+                    (key)
+                    (plain_scalar)))))))))
+    (sequence_item
+      (user
+        (tag)
+        (block_mapping
+          (pair
+            (key)
+            (plain_scalar))
+          (pair
+            (key)
+            (block_sequence
+              (sequence_item
+                (plain_scalar))))
+          (pair
+            (key)
+            (flow_sequence
+              (plain_scalar)
+              (double_quote_scalar))))))))
+
+==================
+Document marker only
+==================
+---
+
+---
+
+(source_file)
+
+==================
+Statement at root
+==================
+!policy
+id: root
+body:
+- !variable x
+
+---
+
+(source_file
+  (policy
+    (tag)
+    (block_mapping
+      (pair
+        (key)
+        (plain_scalar))
+      (pair
+        (key)
+        (block_sequence
+          (sequence_item
+            (variable
+              (tag)
+              (plain_scalar))))))))
+
+==================
+Block scalar ends at lower indentation
+==================
+- !host
+  id: app
+  annotations:
+    description: >-
+      Folded
+      text
+
+    owner: ops
+- !user bob
+
+---
+
+(source_file
+  (block_sequence
+    (sequence_item
+      (host
+        (tag)
+        (block_mapping
+          (pair
+            (key)
+            (plain_scalar))
+          (pair
+            (key)
+            (block_mapping
+              (pair
+                (key)
+                (block_scalar))
+              (pair
+                (key)
+                (plain_scalar)))))))
+    (sequence_item
+      (user
+        (tag)
+        (plain_scalar)))))
+
+==================
+Flow statements with attributes
+==================
+- !grant
+  role: !group admins
+  members: [ !user { id: alice }, *users, &x !host h ]
+
+---
+
+(source_file
+  (block_sequence
+    (sequence_item
+      (grant
+        (tag)
+        (block_mapping
+          (pair
+            (key)
+            (group
+              (tag)
+              (plain_scalar)))
+          (pair
+            (key)
+            (flow_sequence
+              (user
+                (tag)
+                (flow_mapping
+                  (flow_pair
+                    (key)
+                    (plain_scalar))))
+              (alias)
+              (anchor)
+              (host
+                (tag)
+                (plain_scalar)))))))))
+
+==================
+Comments between items
+==================
+- !policy
+  id: p
+  body:
+    # first
+    - !variable a
+    # second, inside body
+    - !variable b
+# top level
+- !user c
+
+---
+
+(source_file
+  (block_sequence
+    (sequence_item
+      (policy
+        (tag)
+        (block_mapping
+          (pair
+            (key)
+            (plain_scalar))
+          (pair
+            (key)
+            (comment)
+            (block_sequence
+              (sequence_item
+                (variable
+                  (tag)
+                  (plain_scalar)))
+              (comment)
+              (sequence_item
+                (variable
+                  (tag)
+                  (plain_scalar))))))))
+    (comment)
+    (sequence_item
+      (user
+        (tag)
+        (plain_scalar)))))

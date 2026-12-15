@@ -1,0 +1,1413 @@
+[
+  {
+    "type": "block_mapping",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "pair",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "block_sequence",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "sequence_item",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "delete",
+    "named": true,
+    "fields": {
+      "attributes": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block_mapping",
+            "named": true
+          },
+          {
+            "type": "flow_mapping",
+            "named": true
+          }
+        ]
+      },
+      "id": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "double_quote_scalar",
+            "named": true
+          },
+          {
+            "type": "plain_scalar",
+            "named": true
+          },
+          {
+            "type": "single_quote_scalar",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "tag",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "deny",
+    "named": true,
+    "fields": {
+      "attributes": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block_mapping",
+            "named": true
+          },
+          {
+            "type": "flow_mapping",
+            "named": true
+          }
+        ]
+      },
+      "id": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "double_quote_scalar",
+            "named": true
+          },
+          {
+            "type": "plain_scalar",
+            "named": true
+          },
+          {
+            "type": "single_quote_scalar",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "tag",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "flow_mapping",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "flow_pair",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "flow_pair",
+    "named": true,
+    "fields": {
+      "key": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "double_quote_scalar",
+            "named": true
+          },
+          {
+            "type": "key",
+            "named": true
+          },
+          {
+            "type": "single_quote_scalar",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "alias",
+            "named": true
+          },
+          {
+            "type": "anchor",
+            "named": true
+          },
+          {
+            "type": "delete",
+            "named": true
+          },
+          {
+            "type": "deny",
+            "named": true
+          },
+          {
+            "type": "double_quote_scalar",
+            "named": true
+          },
+          {
+            "type": "flow_mapping",
+            "named": true
+          },
+          {
+            "type": "flow_sequence",
+            "named": true
+          },
+          {
+            "type": "grant",
+            "named": true
+          },
+          {
+            "type": "group",
+            "named": true
+          },
+          {
+            "type": "host",
+            "named": true
+          },
+          {
+            "type": "host_factory",
+            "named": true
+          },
+          {
+            "type": "layer",
+            "named": true
+          },
+          {
+            "type": "permit",
+            "named": true
+          },
+          {
+            "type": "plain_scalar",
+            "named": true
+          },
+          {
+            "type": "policy",
+            "named": true
+          },
+          {
+            "type": "revoke",
+            "named": true
+          },
+          {
+            "type": "single_quote_scalar",
+            "named": true
+          },
+          {
+            "type": "tagged_value",
+            "named": true
+          },
+          {
+            "type": "update",
+            "named": true
+          },
+          {
+            "type": "user",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          },
+          {
+            "type": "webservice",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "flow_sequence",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "alias",
+          "named": true
+        },
+        {
+          "type": "anchor",
+          "named": true
+        },
+        {
+          "type": "delete",
+          "named": true
+        },
+        {
+          "type": "deny",
+          "named": true
+        },
+        {
+          "type": "double_quote_scalar",
+          "named": true
+        },
+        {
+          "type": "flow_mapping",
+          "named": true
+        },
+        {
+          "type": "flow_sequence",
+          "named": true
+        },
+        {
+          "type": "grant",
+          "named": true
+        },
+        {
+          "type": "group",
+          "named": true
+        },
+        {
+          "type": "host",
+          "named": true
+        },
+        {
+          "type": "host_factory",
+          "named": true
+        },
+        {
+          "type": "layer",
+          "named": true
+        },
+        {
+          "type": "permit",
+          "named": true
+        },
+        {
+          "type": "plain_scalar",
+          "named": true
+        },
+        {
+          "type": "policy",
+          "named": true
+        },
+        {
+          "type": "revoke",
+          "named": true
+        },
+        {
+          "type": "single_quote_scalar",
+          "named": true
+        },
+        {
+          "type": "tagged_value",
+          "named": true
+        },
+        {
+          "type": "update",
+          "named": true
+        },
+        {
+          "type": "user",
+          "named": true
+        },
+        {
+          "type": "variable",
+          "named": true
+        },
+        {
+          "type": "webservice",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "grant",
+    "named": true,
+    "fields": {
+      "attributes": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block_mapping",
+            "named": true
+          },
+          {
+            "type": "flow_mapping",
+            "named": true
+          }
+        ]
+      },
+      "id": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "double_quote_scalar",
+            "named": true
+          },
+          {
+            "type": "plain_scalar",
+            "named": true
+          },
+          {
+            "type": "single_quote_scalar",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "tag",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "group",
+    "named": true,
+    "fields": {
+      "attributes": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block_mapping",
+            "named": true
+          },
+          {
+            "type": "flow_mapping",
+            "named": true
+          }
+        ]
+      },
+      "id": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "double_quote_scalar",
+            "named": true
+          },
+          {
+            "type": "plain_scalar",
+            "named": true
+          },
+          {
+            "type": "single_quote_scalar",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "tag",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "host",
+    "named": true,
+    "fields": {
+      "attributes": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block_mapping",
+            "named": true
+          },
+          {
+            "type": "flow_mapping",
+            "named": true
+          }
+        ]
+      },
+      "id": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "double_quote_scalar",
+            "named": true
+          },
+          {
+            "type": "plain_scalar",
+            "named": true
+          },
+          {
+            "type": "single_quote_scalar",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "tag",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "host_factory",
+    "named": true,
+    "fields": {
+      "attributes": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block_mapping",
+            "named": true
+          },
+          {
+            "type": "flow_mapping",
+            "named": true
+          }
+        ]
+      },
+      "id": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "double_quote_scalar",
+            "named": true
+          },
+          {
+            "type": "plain_scalar",
+            "named": true
+          },
+          {
+            "type": "single_quote_scalar",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "tag",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "layer",
+    "named": true,
+    "fields": {
+      "attributes": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block_mapping",
+            "named": true
+          },
+          {
+            "type": "flow_mapping",
+            "named": true
+          }
+        ]
+      },
+      "id": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "double_quote_scalar",
+            "named": true
+          },
+          {
+            "type": "plain_scalar",
+            "named": true
+          },
+          {
+            "type": "single_quote_scalar",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "tag",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "pair",
+    "named": true,
+    "fields": {
+      "key": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "double_quote_scalar",
+            "named": true
+          },
+          {
+            "type": "key",
+            "named": true
+          },
+          {
+            "type": "single_quote_scalar",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "alias",
+            "named": true
+          },
+          {
+            "type": "block_mapping",
+            "named": true
+          },
+          {
+            "type": "block_scalar",
+            "named": true
+          },
+          {
+            "type": "block_sequence",
+            "named": true
+          },
+          {
+            "type": "delete",
+            "named": true
+          },
+          {
+            "type": "deny",
+            "named": true
+          },
+          {
+            "type": "double_quote_scalar",
+            "named": true
+          },
+          {
+            "type": "flow_mapping",
+            "named": true
+          },
+          {
+            "type": "flow_sequence",
+            "named": true
+          },
+          {
+            "type": "grant",
+            "named": true
+          },
+          {
+            "type": "group",
+            "named": true
+          },
+          {
+            "type": "host",
+            "named": true
+          },
+          {
+            "type": "host_factory",
+            "named": true
+          },
+          {
+            "type": "layer",
+            "named": true
+          },
+          {
+            "type": "permit",
+            "named": true
+          },
+          {
+            "type": "plain_scalar",
+            "named": true
+          },
+          {
+            "type": "policy",
+            "named": true
+          },
+          {
+            "type": "revoke",
+            "named": true
+          },
+          {
+            "type": "single_quote_scalar",
+            "named": true
+          },
+          {
+            "type": "tagged_value",
+            "named": true
+          },
+          {
+            "type": "update",
+            "named": true
+          },
+          {
+            "type": "user",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          },
+          {
+            "type": "webservice",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "anchor",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "permit",
+    "named": true,
+    "fields": {
+      "attributes": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block_mapping",
+            "named": true
+          },
+          {
+            "type": "flow_mapping",
+            "named": true
+          }
+        ]
+      },
+      "id": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "double_quote_scalar",
+            "named": true
+          },
+          {
+            "type": "plain_scalar",
+            "named": true
+          },
+          {
+            "type": "single_quote_scalar",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "tag",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "policy",
+    "named": true,
+    "fields": {
+      "attributes": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block_mapping",
+            "named": true
+          },
+          {
+            "type": "flow_mapping",
+            "named": true
+          }
+        ]
+      },
+      "id": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "double_quote_scalar",
+            "named": true
+          },
+          {
+            "type": "plain_scalar",
+            "named": true
+          },
+          {
+            "type": "single_quote_scalar",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "tag",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "revoke",
+    "named": true,
+    "fields": {
+      "attributes": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block_mapping",
+            "named": true
+          },
+          {
+            "type": "flow_mapping",
+            "named": true
+          }
+        ]
+      },
+      "id": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "double_quote_scalar",
+            "named": true
+          },
+          {
+            "type": "plain_scalar",
+            "named": true
+          },
+          {
+            "type": "single_quote_scalar",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "tag",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "sequence_item",
+    "named": true,
+    "fields": {
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "alias",
+            "named": true
+          },
+          {
+            "type": "block_mapping",
+            "named": true
+          },
+          {
+            "type": "block_scalar",
+            "named": true
+          },
+          {
+            "type": "block_sequence",
+            "named": true
+          },
+          {
+            "type": "delete",
+            "named": true
+          },
+          {
+            "type": "deny",
+            "named": true
+          },
+          {
+            "type": "double_quote_scalar",
+            "named": true
+          },
+          {
+            "type": "flow_mapping",
+            "named": true
+          },
+          {
+            "type": "flow_sequence",
+            "named": true
+          },
+          {
+            "type": "grant",
+            "named": true
+          },
+          {
+            "type": "group",
+            "named": true
+          },
+          {
+            "type": "host",
+            "named": true
+          },
+          {
+            "type": "host_factory",
+            "named": true
+          },
+          {
+            "type": "layer",
+            "named": true
+          },
+          {
+            "type": "permit",
+            "named": true
+          },
+          {
+            "type": "plain_scalar",
+            "named": true
+          },
+          {
+            "type": "policy",
+            "named": true
+          },
+          {
+            "type": "revoke",
+            "named": true
+          },
+          {
+            "type": "single_quote_scalar",
+            "named": true
+          },
+          {
+            "type": "tagged_value",
+            "named": true
+          },
+          {
+            "type": "update",
+            "named": true
+          },
+          {
+            "type": "user",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          },
+          {
+            "type": "webservice",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "anchor",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "source_file",
+    "named": true,
+    "root": true,
+    "fields": {
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "alias",
+            "named": true
+          },
+          {
+            "type": "block_mapping",
+            "named": true
+          },
+          {
+            "type": "block_scalar",
+            "named": true
+          },
+          {
+            "type": "block_sequence",
+            "named": true
+          },
+          {
+            "type": "delete",
+            "named": true
+          },
+          {
+            "type": "deny",
+            "named": true
+          },
+          {
+            "type": "double_quote_scalar",
+            "named": true
+          },
+          {
+            "type": "flow_mapping",
+            "named": true
+          },
+          {
+            "type": "flow_sequence",
+            "named": true
+          },
+          {
+            "type": "grant",
+            "named": true
+          },
+          {
+            "type": "group",
+            "named": true
+          },
+          {
+            "type": "host",
+            "named": true
+          },
+          {
+            "type": "host_factory",
+            "named": true
+          },
+          {
+            "type": "layer",
+            "named": true
+          },
+          {
+            "type": "permit",
+            "named": true
+          },
+          {
+            "type": "plain_scalar",
+            "named": true
+          },
+          {
+            "type": "policy",
+            "named": true
+          },
+          {
+            "type": "revoke",
+            "named": true
+          },
+          {
+            "type": "single_quote_scalar",
+            "named": true
+          },
+          {
+            "type": "tagged_value",
+            "named": true
+          },
+          {
+            "type": "update",
+            "named": true
+          },
+          {
+            "type": "user",
+            "named": true
+          },
+          {
+            "type": "variable",
+            "named": true
+          },
+          {
+            "type": "webservice",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "anchor",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "tagged_value",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "double_quote_scalar",
+          "named": true
+        },
+        {
+          "type": "flow_mapping",
+          "named": true
+        },
+        {
+          "type": "flow_sequence",
+          "named": true
+        },
+        {
+          "type": "plain_scalar",
+          "named": true
+        },
+        {
+          "type": "single_quote_scalar",
+          "named": true
+        },
+        {
+          "type": "tag",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "update",
+    "named": true,
+    "fields": {
+      "attributes": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block_mapping",
+            "named": true
+          },
+          {
+            "type": "flow_mapping",
+            "named": true
+          }
+        ]
+      },
+      "id": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "double_quote_scalar",
+            "named": true
+          },
+          {
+            "type": "plain_scalar",
+            "named": true
+          },
+          {
+            "type": "single_quote_scalar",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "tag",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "user",
+    "named": true,
+    "fields": {
+      "attributes": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block_mapping",
+            "named": true
+          },
+          {
+            "type": "flow_mapping",
+            "named": true
+          }
+        ]
+      },
+      "id": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "double_quote_scalar",
+            "named": true
+          },
+          {
+            "type": "plain_scalar",
+            "named": true
+          },
+          {
+            "type": "single_quote_scalar",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "tag",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "variable",
+    "named": true,
+    "fields": {
+      "attributes": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block_mapping",
+            "named": true
+          },
+          {
+            "type": "flow_mapping",
+            "named": true
+          }
+        ]
+      },
+      "id": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "double_quote_scalar",
+            "named": true
+          },
+          {
+            "type": "plain_scalar",
+            "named": true
+          },
+          {
+            "type": "single_quote_scalar",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "tag",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "webservice",
+    "named": true,
+    "fields": {
+      "attributes": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block_mapping",
+            "named": true
+          },
+          {
+            "type": "flow_mapping",
+            "named": true
+          }
+        ]
+      },
+      "id": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "double_quote_scalar",
+            "named": true
+          },
+          {
+            "type": "plain_scalar",
+            "named": true
+          },
+          {
+            "type": "single_quote_scalar",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "tag",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": ",",
+    "named": false
+  },
+  {
+    "type": "-",
+    "named": false
+  },
+  {
+    "type": "---",
+    "named": false
+  },
+  {
+    "type": ":",
+    "named": false
+  },
+  {
+    "type": "[",
+    "named": false
+  },
+  {
+    "type": "]",
+    "named": false
+  },
+  {
+    "type": "alias",
+    "named": true
+  },
+  {
+    "type": "anchor",
+    "named": true
+  },
+  {
+    "type": "block_scalar",
+    "named": true
+  },
+  {
+    "type": "comment",
+    "named": true,
+    "extra": true
+  },
+  {
+    "type": "double_quote_scalar",
+    "named": true
+  },
+  {
+    "type": "key",
+    "named": true
+  },
+  {
+    "type": "plain_scalar",
+    "named": true
+  },
+  {
+    "type": "single_quote_scalar",
+    "named": true
+  },
+  {
+    "type": "tag",
+    "named": true
+  },
+  {
+    "type": "{",
+    "named": false
+  },
+  {
+    "type": "}",
+    "named": false
+  }
+]

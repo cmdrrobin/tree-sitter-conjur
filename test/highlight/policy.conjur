@@ -1,0 +1,24 @@
+- !permit
+# <- punctuation.delimiter
+# ^ keyword
+  role: !group secrets-users
+  # <- property
+  #     ^ keyword
+  #            ^ variable
+  privileges: [ read, execute ]
+  #             ^ constant.builtin
+  resources: *secrets
+  #          ^ label
+  annotations:
+    kubernetes: true
+    #           ^ boolean
+    note: hello # trailing
+    #     ^ string
+    #           ^ comment
+- !deny
+  role: !user alice
+  privilege: update
+  #          ^ constant.builtin
+  resources: [ !variable a, !variable b ]
+  #            ^ keyword
+  #                      ^ variable

@@ -1,0 +1,6 @@
+replicas: 3
+#         ^ number
+enabled: yes
+#        ^ boolean
+version: 1.2
+#        ^ string
