@@ -24,12 +24,12 @@
 
         - !permit
           role: !group secrets-users
-          privileges: [ read, execute ]
+          privileges: [read, execute]
           resources: *secrets
 
         - !permit
           role: !group secrets-managers
-          privileges: [ read, execute, update ]
+          privileges: [read, execute, update]
           resources: *secrets
 
         - !grant
@@ -49,7 +49,7 @@
             kubernetes: true
 
         - !grant
-          role: secrets-users
+          role: !group secrets-users
           members:
             - !host foo
             - !host bar
